@@ -100,13 +100,9 @@ elif option == "Place Order":
         min_value=1,
         step=1
     )
-if st.button("Place Order"):
 
-    if selected_item == "Choose a food item":
-        st.error("Please select a food item.")
-    elif not customer_name:
-        st.error("Please enter customer name.")
-    else:
+    if st.button("Place Order"):
+
         cursor.execute(
             "SELECT price FROM menu WHERE item_name=?",
             (selected_item,)
@@ -119,11 +115,13 @@ if st.button("Place Order"):
         INSERT INTO orders
         (customer_name, item_name, quantity, total_price)
         VALUES (?, ?, ?, ?)
-        """, (customer_name, selected_item, quantity, total_price))
-
-        conn.commit()
-
-        st.success("✅ Order Placed Successfully!")
+        """,
+        (
+            customer_name,
+            selected_item,
+            quantity,
+            total_price
+        ))
 
         conn.commit()
 
